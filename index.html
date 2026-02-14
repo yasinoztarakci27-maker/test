@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yıldızlar Bile Kıskanır ❤️</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    height:100vh;
+    font-family:'Poppins', sans-serif;
+    background:radial-gradient(ellipse at bottom,#0d1b2a 0%,#000000 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+}
+
+/* Yıldız arka plan */
+.stars{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:transparent url('https://raw.githubusercontent.com/VincentGarreau/particles.js/master/demo/media/star.png') repeat;
+    animation:moveStars 200s linear infinite;
+    opacity:0.4;
+}
+@keyframes moveStars{
+    from{background-position:0 0;}
+    to{background-position:-10000px 5000px;}
+}
+
+/* Kayan yıldız */
+.shooting-star{
+    position:absolute;
+    width:3px;
+    height:120px;
+    background:linear-gradient(-45deg,white,transparent);
+    opacity:0;
+    transform:rotate(45deg);
+    animation:shoot 6s linear infinite;
+}
+@keyframes shoot{
+    0%{top:-10%; left:80%; opacity:0;}
+    10%{opacity:1;}
+    100%{top:110%; left:-10%; opacity:0;}
+}
+
+/* Kart */
+.glass-card{
+    position:relative;
+    backdrop-filter: blur(25px);
+    background: rgba(255,255,255,0.08);
+    border-radius:30px;
+    padding:60px;
+    box-shadow:0 0 80px rgba(255,0,150,0.4);
+    text-align:center;
+    z-index:2;
+    max-width:600px;
+    animation:fadeUp 1.5s ease;
+}
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.title{
+    font-family:'Great Vibes', cursive;
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+.love-text{
+    min-height:110px;
+    font-size:1.2rem;
+    margin-bottom:30px;
+    transition:0.4s;
+}
+
+/* Buton */
+.btn-romantic{
+    background:linear-gradient(45deg,#ff4b2b,#ff416c);
+    border:none;
+    border-radius:50px;
+    padding:14px 35px;
+    font-size:1rem;
+    color:white;
+    box-shadow:0 0 25px rgba(255,0,150,0.8);
+    transition:0.3s;
+}
+.btn-romantic:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 50px rgba(255,0,200,1);
+}
+
+/* Uçan kalpler */
+.heart{
+    position:absolute;
+    color:#ff4b7d;
+    animation:floatUp 8s linear infinite;
+}
+@keyframes floatUp{
+    0%{transform:translateY(100vh); opacity:0;}
+    30%{opacity:1;}
+    100%{transform:translateY(-10vh); opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+<div class="shooting-star"></div>
+
+<div class="glass-card">
+    <div class="title">Yıldızlar Bile Kıskanır ✨</div>
+    <div id="loveMessage" class="love-text">
+        Sen hayatıma gelen en güzel mucizesin 💖
+    </div>
+    <button class="btn btn-romantic" onclick="newMessage()">
+        Kalbime Dokun 💕
+    </button>
+</div>
+
+<!-- Müzik -->
+<audio id="loveMusic" loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+let messages = [
+"Sen hayatıma gelen en güzel mucizesin ✨",
+"Gözlerine her baktığımda kaybolmak istiyorum 🌌",
+"Kalbim seni seçti, hem de hiç düşünmeden ❤️",
+"Yanındayken dünya susuyor, sadece biz kalıyoruz 🤍",
+"Sensiz bir gelecek düşünemiyorum 💫",
+"Bir ömür elini tutmak istiyorum 🌹",
+"Gülüşün karanlık gecelerimi aydınlatıyor 🌙",
+"Kalbimin en derin yerinde hep sen varsın 💓",
+"Sen benim en güzel başlangıcımsın 💖",
+"Hayat seninle anlam buldu 💕",
+"Her sabah sana ait bir kalple uyanıyorum ☀️",
+"Sen benim huzurum, evim, kalbimsin 🏡",
+"Yıldızlara her baktığımda seni diliyorum 🌟",
+"Seni sevmek aldığım en doğru karar 🤍",
+"Kalbimin ritmi senin adını söylüyor 🎶",
+"Birlikte yaşlanmak en büyük hayalim 👵👴",
+"Sensiz geçen her an eksik bir cümle gibi ⏳",
+"Sen benim en güzel tesadüfümsün 💞",
+"Kalbimde açan en güzel çiçeksin 🌸",
+"Yanında olduğum her an sonsuzluk gibi 💫",
+"Birlikte her şey mümkün 💖",
+"Sonsuza kadar sen ❤️"
+];
+
+let currentIndex = -1;
+let musicStarted = false;
+
+function newMessage(){
+    let newIndex;
+    do {
+        newIndex = Math.floor(Math.random() * messages.length);
+    } while(newIndex === currentIndex);
+
+    currentIndex = newIndex;
+
+    const text = document.getElementById("loveMessage");
+    text.style.opacity = 0;
+
+    setTimeout(() => {
+        text.innerText = messages[newIndex];
+        text.style.opacity = 1;
+    }, 300);
+
+    if(!musicStarted){
+        document.getElementById("loveMusic").play();
+        musicStarted = true;
+    }
+}
+
+/* Kalp efekti */
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+10)+"px";
+    heart.style.animationDuration=(Math.random()*4+4)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),8000);
+}
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+</html>
